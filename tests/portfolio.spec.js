@@ -277,6 +277,21 @@ test('production metadata, links, images and documents belong to the profile', a
   expect(person.name).toBe(profile.name)
   expect(person.telephone).toBe(telephone)
   expect(person.sameAs).toEqual(links.map((link) => link.url))
+  if (profile.siteUrl) {
+    const preview = new URL('/social.png', profile.siteUrl).href
+    expect(person.url).toBe(profile.siteUrl)
+    expect(person.image).toBe(preview)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', profile.siteUrl)
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', profile.siteUrl)
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', preview)
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', preview)
+    const sitemap = await request.get('/sitemap.xml')
+    expect(sitemap.ok()).toBe(true)
+    expect(await sitemap.text()).toContain('<loc>' + profile.siteUrl + '</loc>')
+    const robots = await request.get('/robots.txt')
+    expect(robots.ok()).toBe(true)
+    expect(await robots.text()).toContain('Sitemap: ' + new URL('/sitemap.xml', profile.siteUrl).href)
+  }
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', profile.bio)
   const targets = await page
     .locator('a')

@@ -1,5 +1,7 @@
 # Bikki Bhushan · Portfolio
 
+[Visit the live portfolio](https://bikki-portfolio-seven.vercel.app/)
+
 A single React and Vite page with a front-facing Three.js desk and a scrolling résumé. The notes, menu, dialogs, and résumé use the same profile. The rendered desk remains clickable if WebGL is unavailable.
 
 ![Bikki Bhushan’s desk](public/social.png)
@@ -20,7 +22,7 @@ Open [the local portfolio](http://127.0.0.1:5174/). Select a note or scroll down
 - Edit the name, bio, dates, projects, skills, contacts and links in `src/profile.js`. Use `YYYY-MM`, a year alone, or `present` for dates. Empty sections disappear from navigation and the page.
 - The approved download lives in `public/`. The page, download and structured data include the supplied contact information. Replace the public PDF when updating the résumé.
 - To use a new portrait, place a square image in `public/` and set `portrait` to its path beginning with a slash. Project entries accept `image`, `imageAlt`, `url` and `repository`.
-- Set `siteUrl` to the published address when available. A build then includes a canonical URL, absolute social image URL and sitemap.
+- If the domain changes, update `siteUrl` in `src/profile.js` and the live link above. The build generates the canonical link, social preview URLs, sitemap and `robots.txt` from that address.
 - Run `npm run artwork` after changing the scene, printed content or profile identity. The script renders both fallback images, the corresponding note positions and the social card.
 
 The furniture, props, panda model and illustrated print adapt the provided studio reference at revision `14ce639`. The site does not depend on another checkout or external font services.

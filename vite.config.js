@@ -56,15 +56,20 @@ function metadata() {
       ].map((tag) => ({ ...tag, injectTo: 'head' }))
     },
     generateBundle() {
-      if (siteUrl)
-        this.emitFile({
-          type: 'asset',
-          fileName: 'sitemap.xml',
-          source:
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
-            siteUrl +
-            '</loc></url></urlset>',
-        })
+      if (!siteUrl) return
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source:
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
+          siteUrl +
+          '</loc></url></urlset>',
+      })
+      this.emitFile({
+        type: 'asset',
+        fileName: 'robots.txt',
+        source: 'User-agent: *\nAllow: /\n\nSitemap: ' + absolute('/sitemap.xml') + '\n',
+      })
     },
   }
 }

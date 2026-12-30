@@ -11,7 +11,7 @@ export const profile = {
     { label: 'GitHub', url: 'https://github.com/bikkibhushan1' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/bikkibhushan1/' },
   ],
-  siteUrl: '',
+  siteUrl: 'https://bikki-portfolio-seven.vercel.app/',
   experience: [
     {
       organization: 'Oracle',
