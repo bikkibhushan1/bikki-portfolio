@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Bikki Bhushan',
-  role: 'Software Engineer',
+  role: 'Software Engineer | Frontend Platforms & Developer Infrastructure',
   location: 'Bengaluru, India',
   bio: 'I build frontend platforms and developer tools at Oracle. On the Redwood Platform team, I make UI components work better with keyboards and screen readers, and help engineers test and release changes across dozens of modules.',
   portrait: '',

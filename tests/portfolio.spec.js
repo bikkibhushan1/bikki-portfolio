@@ -272,9 +272,15 @@ test('production metadata, links, images and documents belong to the profile', a
 }) => {
   await page.goto('/#education')
   await expect(page.locator('#education-title')).toBeInViewport()
-  await expect(page).toHaveTitle(profile.name + ' — ' + profile.role)
+  const title = profile.name + ' — ' + profile.role
+  await expect(page).toHaveTitle(title)
+  await expect(page.locator('.brand small')).toHaveText(profile.role)
+  await expect(page.locator('#about .identity strong')).toHaveText(profile.role)
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title)
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title)
   const person = JSON.parse(await page.locator('[type="application/ld+json"]').textContent())
   expect(person.name).toBe(profile.name)
+  expect(person.jobTitle).toBe(profile.role)
   expect(person.telephone).toBe(telephone)
   expect(person.sameAs).toEqual(links.map((link) => link.url))
   if (profile.siteUrl) {

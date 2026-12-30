@@ -172,10 +172,13 @@ img {
 }
 .brand small {
   display: block;
+  max-width: min(18em, calc(46vw - 6rem));
   margin-top: 0.31em;
   font-size: clamp(0.8rem, 1.06vw, 1rem);
   font-weight: 550;
   letter-spacing: -0.022em;
+  line-height: 1.24;
+  text-wrap: balance;
 }
 .compact .brand {
   font-size: 1.3rem;
@@ -654,6 +657,7 @@ img {
   }
 }
 @media (max-width: 1024px) and (orientation: portrait) and (min-aspect-ratio: 4/5),
+  (max-width: 515px) and (orientation: portrait) and (min-aspect-ratio: 3/5),
   (orientation: portrait) and (max-height: 660px) {
   .note-hint {
     font-size: 1.05rem;
@@ -691,7 +695,8 @@ img {
   }
   .brand small,
   .compact .brand small {
-    font-size: clamp(0.62rem, 2.77vw, 0.8rem);
+    max-width: min(18em, calc(46vw - 5rem));
+    font-size: clamp(0.65rem, 1.88vw, 0.8rem);
   }
   .talk {
     font-size: clamp(0.81rem, 3.55vw, 0.94rem);
@@ -718,11 +723,28 @@ img {
   }
 }
 @media (max-width: 440px) {
+  .brand small {
+    max-width: 28vw;
+    font-size: 2.48vw;
+  }
+  .compact .brand small {
+    display: none;
+  }
   .talk svg {
     display: none;
   }
   .talk {
     padding-inline: 0.72rem;
+  }
+}
+@media (max-width: 440px) and (orientation: portrait) {
+  .brand small {
+    position: absolute;
+    top: 100%;
+    left: var(--gutter);
+    max-width: calc(46vw - 1.85rem);
+    margin-top: 0;
+    font-size: clamp(0.65rem, min(3.1vw, 1.72svh), 0.84rem);
   }
 }
 @media (max-width: 515px) and (orientation: portrait) {
